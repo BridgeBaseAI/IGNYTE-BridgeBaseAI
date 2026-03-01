@@ -1,56 +1,53 @@
-# IGNYTE-BridgeBaseAI
-BridgeBaseAI-IGNYTE: Decision Intelligence Infrastructure
+BridgeBaseAI-IGNYTE: Immutable Decision Intelligence Infrastructure
 Project Overview
-BridgeBaseAI is a governance-focused bridge designed to anchor high-stakes organizational decisions to the blockchain. By integrating Large Language Models (LLMs) with Layer 2 scaling solutions, the protocol provides an immutable audit trail for autonomous and human-led decision-making processes.
+BridgeBaseAI is a specialized governance protocol designed to bridge the gap between high-stakes organizational intent and decentralized accountability. By utilizing agentic workflows and Layer 2 scaling, the system provides a permanent, auditable anchor for autonomous and human-led decisions on the opBNB Testnet.
 
 Technical Architecture
-The solution is built on a three-tier "Trust-Stack" to ensure data integrity and transparency:
+The system utilizes a modular "Trust-Stack" to ensure data integrity across all layers:
 
-Interface Layer: A Next.js (v0) frontend serves as the primary gateway for capturing decision intent and metadata.
+Interface Layer: Developed with Next.js (v0) to capture structured decision metadata and system inputs.
 
-Intelligence Layer: Orchestrated via n8n, the protocol utilizes Google Gemini-Pro to perform real-time compliance audits against predefined organizational parameters.
+Intelligence Layer: Orchestrated via n8n Cloud, utilizing Google Gemini-Pro to conduct real-time compliance audits and risk assessments.
 
-Settlement Layer: Audit outcomes and reasoning hashes are anchored to the opBNB Testnet via a Solidity Smart Contract to achieve low-latency finality.
+Settlement Layer: Audit results are committed to a Solidity Smart Contract on opBNB, providing sub-4s finality and public verifiability.
 
 Repository Structure
-In accordance with submission requirements for usable documentation:
+/Frontend: Next.js source code for the landing page and decision gateway.
 
-/Frontend: React components and page logic for the decision interface.
+/Backend: Solidity smart contract (BridgeBase.sol) and n8n workflow export (workflow.json).
 
-/Backend: Solidity smart contract (BridgeBase.sol) and n8n orchestration logic (workflow.json).
+/Assets: High-fidelity technical evidence of protocol execution.
 
-/assets: Sequential technical evidence of the protocol execution.
+Technical Gallery & Audit Trail
+1. System Interaction & Input Capture
+Figure 1: BridgeBaseAI primary interface for organizational decision intelligence.
 
-Technical Gallery (Evidence of Work)
-1. System Interaction
-Interface: [Direct Link to ./Assets/01-landing-page.png]
+Figure 2: Capture of high-stakes decision intent via secure system prompt.
 
-Data Capture: [Direct Link to ./Assets/02-decision-input.png]
+2. Protocol Handshake & AI Orchestration
+Figure 3: Synchronous verification between the client interface and the audit bridge.
 
-2. Audit Execution
-Handshake: [Direct Link to ./Assets/03-protocol-success.png]
+Figure 4: Automated audit logic execution utilizing Google Gemini-Pro.
 
-Logic Flow: [Direct Link to ./Assets/04-n8n-workflow-audit.png]
+3. Blockchain Settlement (opBNB Proof)
+Figure 5: Cryptographic proof of 'DecisionLogged' event containing the AI audit outcome.
 
-Note: This stage utilizes Google Gemini-Pro as an authorized machine learning tool per competition guidelines.
-
-3. Blockchain Verification
-Event Logs: [Direct Link to ./Assets/05-onchain-event-log.png]
-
-Transaction Record: [Direct Link to ./Assets/06-blockchain-explorer.png]
+Figure 6: Transaction history and finality confirmation on the opBNB Testnet.
 
 Smart Contract Specifications
 Network: opBNB Testnet
 
 Contract Address: 0x373eE0b84E3A4114D5e4F57e01D8d79B5B7E9829
 
-Functions: logAudit (Stores decision string and compliance boolean).
+Primary Method: logAudit(string decision, bool compliance)
 
-Compliance and Licensing
-This submission adheres to all Ignyte Challenges General Rules:
+Compliance & Legal Disclosures
+This submission adheres to the Ignyte Challenges Binding Agreement:
 
-Originality: All code and logic are original and do not infringe on third-party rights.
+Originality: All source code and logic are original and created specifically for this challenge.
 
-Licensing: The participant grants Ignyte Challenges a non-exclusive license to use the submission.
+Tooling: Utilizes authorized automated machine learning tools (Google Gemini).
 
-Data Use: Only publicly available data and authorized tools have been utilized.
+Data Use: Exclusively uses publicly available data for protocol testing.
+
+License: The participant grants Ignyte Challenges a non-exclusive license to use the winning submission.
