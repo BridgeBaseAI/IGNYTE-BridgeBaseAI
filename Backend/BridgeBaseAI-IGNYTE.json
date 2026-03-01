@@ -1,0 +1,123 @@
+{
+  "name": "BridgeBaseAI-IGNYTE",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "9d8b3016-4e36-44bc-ae7f-09943e2e28d4",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "23b6e44c-b4a5-41a2-994c-14e314887072",
+      "name": "Webhook",
+      "webhookId": "9d8b3016-4e36-44bc-ae7f-09943e2e28d4"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze this decision for DIFC Regulation 10 compliance: {{ $json.body.decision }}. Output ONLY 'PASS' or 'FAIL' followed by a 1-sentence reason.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d60a9866-4973-44ed-add2-46c3f4ba4925",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "77882184-3040-4a98-8c35-74d4b1ddba5a",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "woMhesnnn4uUhxCp",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://opbnb-testnet-rpc.bnbchain.org",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "{   \"jsonrpc\": \"2.0\",   \"id\": 1,   \"method\": \"eth_call\",   \"params\": [     {       \"to\": \"0x373eE0b84E3A4114D5e4F57e01D8d79B5B7E9829\",       \"data\": \"0x06fd5441\"     },     \"latest\"   ] }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        560,
+        0
+      ],
+      "id": "5757b2bc-4493-4531-a58f-e61175874970",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "823ca060-cbbd-406e-8653-95ab731c79e7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "657020a179983f1ba0a85f47764bc964a386e3dfab9ad3adbe0f50ccb99a1e06"
+  },
+  "id": "4gTf2fP8WPWYGVCz",
+  "tags": []
+}
